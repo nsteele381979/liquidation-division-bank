@@ -1,0 +1,99 @@
+LIQUIDATION DIVISION - FREE GITHUB PAGES WEBSITE
+================================================
+WHAT THIS PACKAGE DOES
+- Displays a searchable, mobile-friendly guild bank catalog.
+- Links items to Wowhead Forever by item ID.
+- Shows quantity, reserved quantity, and available stock.
+- Supports personal bank alts and shared guild bank entries if you provide their exports.
+- Provides request buttons linking to your Google Form after you configure one.
+- Friday distribution instructions are displayed on the homepage.
+
+IMPORTANT: This is a STATIC site. It cannot automatically read your WoW client, save Google Form responses, approve requests, or adjust stock when items are handed out. Officers update inventory.csv manually. The published site and inventory are PUBLIC on GitHub Pages.
+
+STEP 1 - CREATE FREE GITHUB ACCOUNT
+Go to https://github.com and sign in or create a free account. Verify your email address.
+
+STEP 2 - CREATE THE REPOSITORY
+On GitHub, choose + > New repository.
+Repository name: liquidation-division-bank
+Visibility: Public (required for free GitHub Pages)
+Create repository. If GitHub requires an initial file, select Add README.
+
+STEP 3 - UPLOAD WEBSITE FILES
+Extract this ZIP on your computer. Open the LiquidationDivisionSite folder.
+In the GitHub repository click Add file > Upload files.
+Upload index.html, style.css, app.js, config.json, inventory.csv and .nojekyll (if Windows hides .nojekyll, it is optional). You can also upload SETUP_GUIDE.txt.
+Commit changes to main.
+Do not upload private account data, WoW WTF folders, webhook tokens, passwords, or officer-only request records.
+
+STEP 4 - TURN ON FREE WEBSITE HOSTING
+Open repository Settings > Pages.
+Under Build and deployment select Source: Deploy from a branch.
+Select Branch: main and folder: /(root). Save.
+Your website will be at:
+https://YOUR-GITHUB-USERNAME.github.io/liquidation-division-bank/
+Replace YOUR-GITHUB-USERNAME with your GitHub username.
+Open the URL after GitHub reports the deployment has completed.
+
+STEP 5 - UPLOAD YOUR REAL INVENTORY
+Your existing WoW addon exports this header:
+character,location,itemID,itemName,quantity
+The website also accepts an optional reserved column:
+character,location,itemID,itemName,quantity,reserved
+
+For each bank alt, paste its exported CSV rows into inventory.csv below ONE header row. Use a plain text editor such as Notepad; save UTF-8. Do not include the header again for each alt.
+For the first import, keep reserved at 0 or omit that column entirely. After officers approve requests, edit reserved quantities manually.
+
+If you have multiple exports, combine them carefully: retain one header and append only data rows. Do not append the same snapshot twice or it will double-count.
+For shared guild bank tabs, enter rows in the same format, e.g. character=Guild Bank and location=Tab 1. The original addon does NOT scan shared guild bank tabs yet, so these rows require a separate export or manual entry.
+
+On GitHub click inventory.csv > pencil (Edit file), paste your updated CSV, then Commit changes. Refresh your website after publication.
+Edit config.json and replace lastUpdated with a human-readable timestamp, such as "2027-01-01 19:00 CST". Commit.
+
+STEP 6 - CREATE THE FREE REQUEST FORM
+Open https://forms.google.com and create a blank form named "Liquidation Division - Guild Bank Request".
+Recommended questions (all required):
+1. WoW character name (short answer)
+2. Item name (short answer)
+3. Item ID (short answer)
+4. Quantity requested (number / short answer with numeric validation)
+5. Notes / reason (optional paragraph)
+Publish the form and copy the responder link.
+In Google Forms > Responses > Link to Sheets, choose a response spreadsheet. Keep this officer-only; do NOT publish it with the site.
+
+STEP 7 - CONNECT REQUEST BUTTONS
+In GitHub open config.json > Edit (pencil).
+Set requestFormUrl to your published Google Form responder URL in quotes.
+Example:
+{"lastUpdated":"2027-01-01 19:00 CST","requestFormUrl":"https://docs.google.com/forms/d/e/EXAMPLE/viewform"}
+Commit changes. Request buttons will now open the form. The user still enters item details manually.
+
+STEP 8 - DISCORD
+Pin this in your guild channel:
+"LIQUIDATION DIVISION | GUILD BANK
+Browse current stock, inspect items on Wowhead, and request Friday-night distribution:
+https://YOUR-GITHUB-USERNAME.github.io/liquidation-division-bank/
+Requests require officer approval. Stock shown is a snapshot."
+Discord channel provided:
+https://discord.com/channels/1571692504460566679/1588273520406831104
+
+STEP 9 - FRIDAY PROCESS
+Review Google Form responses. Check physical stock and existing reservations. Approve requests manually. Update reserved counts in inventory.csv and republish. Hand out items only Friday nights. After distribution, reduce physical quantities, clear fulfilled reservations, update lastUpdated, and commit the new CSV. Preserve completed request records in the private response sheet.
+
+TROUBLESHOOTING
+- 404: Check repository name, Settings > Pages, main/(root), and index.html at repository root.
+- Empty inventory: inventory.csv only has a header until you add real stock.
+- Request buttons disabled: Set requestFormUrl in config.json to a valid HTTPS URL.
+- Data not refreshing: Refresh browser and check GitHub commit and Pages deployment.
+- File opened locally shows blank inventory: the site uses fetch(), which browsers may block for file:// URLs. Publish it on GitHub Pages to test.
+- Bank data missing: verify your addon export. Missing rows are not evidence of zero stock.
+
+SAFETY
+GitHub Pages websites are public. Do not publish private officer notes, member personal details, passwords, or account identifiers. Request form submissions are not displayed on this website.
+
+SOURCES
+https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+https://support.google.com/docs/answer/6281888
+https://support.google.com/docs/answer/139706
